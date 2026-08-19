@@ -1,6 +1,6 @@
 # ManaScope
 
-Copilote stratégique bilingue et indépendant pour Magic: The Gathering. Cette première version réunit un chat sourcé, un importeur de decklists, une analyse déterministe et un atelier de deck responsive.
+Copilote stratégique bilingue et indépendant pour Magic: The Gathering. ManaScope réunit un chat sourcé, une bibliothèque versionnée, un atelier de deck déterministe, un radar métagame et un explorateur Oracle relié à Scryfall.
 
 ## Fonctionnalités livrées
 
@@ -10,7 +10,9 @@ Copilote stratégique bilingue et indépendant pour Magic: The Gathering. Cette 
 - Validation Commander/Standard, singleton, légalité Oracle et cartes non résolues.
 - Courbe de mana, valeur de mana moyenne, rôles, problèmes, recommandations et probabilité hypergéométrique.
 - Chat SSE utilisant `gpt-5.6-terra` ou `gpt-5.6-sol` avec repli déterministe hors ligne.
-- Base D1 pour decks, révisions, retours et télémétrie, avec migration Drizzle.
+- Navigation produit complète : `/decks`, `/workshop`, `/cards` et `/metagame`.
+- Recherche de cartes et légalités depuis les données Oracle de Scryfall.
+- Sauvegarde Supabase facultative pour decks, révisions et retours.
 - 100 cas d’évaluation bilingues et tests unitaires du moteur.
 - Pipelines Python pour les fichiers bulk Scryfall et les snapshots locaux des règles.
 
@@ -20,6 +22,20 @@ Copilote stratégique bilingue et indépendant pour Magic: The Gathering. Cette 
 2. Définir `OPENAI_API_KEY` pour activer les réponses IA. Sans clé, le repli local reste fonctionnel.
 3. Lancer `npm run dev`.
 4. Ouvrir `http://localhost:3000`.
+
+### Variables d’environnement
+
+| Variable | Requise | Format |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | Pour le chat IA | `sk-proj-...` |
+| `OPENAI_MODEL_DEFAULT` | Non | Identifiant du modèle standard |
+| `OPENAI_MODEL_DEEP` | Non | Identifiant du modèle d’analyse approfondie |
+| `SUPABASE_URL` | Pour la sauvegarde | `https://projet.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Pour la sauvegarde | Jeton JWT serveur, jamais public |
+| `NEXT_PUBLIC_APP_URL` | Non | URL locale ou publique complète |
+| `SCRYFALL_USER_AGENT` | Recommandée | `ManaScope/version (contact: email)` |
+
+Le fichier `.env.example` contient les commentaires détaillés et des valeurs factices sûres.
 
 ## Validation
 
